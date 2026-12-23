@@ -2,7 +2,7 @@ export const siteData = {
     hero: {
         kicker: { es: "Agriculture Data Science", en: "Agriculture Data Science" },
         title: "Alex Prieto Romani",
-        role: { es: "Senior Data Scientist en agricultura · Ingeniería de IA", en: "Senior Data Scientist in Agriculture · AI Engineering" },
+        role: { es: "Especialista en ciencia de datos agrícola · Ingeniería de IA", en: "Agriculture Data Science Specialist · AI Engineering" },
         subtitle: {
             es: "Ingeniero agrónomo que lleva modelos predictivos, visión por computador y sistemas RAG del dato de campo a la decisión agronómica.",
             en: "Agronomist taking predictive models, computer vision and RAG systems from field data to agronomic decisions."
@@ -125,7 +125,7 @@ export const siteData = {
             category: { es: "Infraestructura Cloud", en: "Cloud Infrastructure" },
             items: [
                 { name: "GCP", icon: "devicon-googlecloud-plain colored", level: 1 },
-                { name: "AWS", icon: "devicon-amazonwebservices-plain-wordmark colored", level: 1 }
+                { name: "AWS (SageMaker, S3, Glue, Amplify)", icon: "devicon-amazonwebservices-plain-wordmark colored", level: 2 }
             ]
         }
     ],
@@ -201,8 +201,8 @@ export const siteData = {
             title: { es: "Agriculture Data Science", en: "Agriculture Data Science" },
             company: { es: "Hortifrut S.A. – La Libertad, Perú", en: "Hortifrut S.A. – La Libertad, Peru" },
             description: {
-                es: "Diseño y ejecución de modelos estadísticos y algoritmos de analítica avanzada para transformar datos agronómicos en información accionable. Desarrollo de indicadores agronómicos y soporte analítico en planificación agrícola, fertirriego y gestión operativa. Colaboración en el modelo de idoneidad agrometeorológica para establecimiento y manejo de genética. Análisis de biometría, fenología y estimación de fruta para optimizar decisiones. Integración de herramientas digitales y LLMs para reportes automatizados.",
-                en: "Design and execution of statistical models and advanced analytics algorithms to transform agronomic data into actionable insights. Development of agronomic indicators and analytical support in agricultural planning, fertigation, and operational management. Collaboration in the agrometeorological suitability model. Analysis of biometry, phenology, and fruit estimation. Integration of digital tools and LLMs for automated reports."
+                es: "• Modelos de pronóstico y estimación de producción para apoyar la planificación agrícola.\n• Visión por computadora aplicada a fenología y conteo de fruta.\n• Análisis de clima, biometría y fenología para decisiones agronómicas.\n• Automatización de reportes con LLMs y agentes de IA.\n• Pipelines de datos en R, Python y AWS.\n• Acompañamiento al equipo en la adopción de herramientas de IA.",
+                en: "• Production forecasting and estimation models to support agricultural planning.\n• Computer vision applied to phenology and fruit counting.\n• Climate, biometric and phenology analysis for agronomic decisions.\n• Report automation with LLMs and AI agents.\n• Data pipelines in R, Python and AWS.\n• Supporting the team in adopting AI tools."
             }
         },
         {
