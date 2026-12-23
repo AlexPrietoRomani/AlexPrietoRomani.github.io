@@ -42,6 +42,7 @@
   let height = canvas.height = window.innerHeight;
 
   const CONNECTION_DISTANCE = 150;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   
   class Particle {
     x: number;
@@ -113,7 +114,7 @@
       }
     }
 
-    requestAnimationFrame(animate);
+    if (!reducedMotion) requestAnimationFrame(animate);
   }
 
   initParticles();
@@ -123,5 +124,6 @@
     width = canvas.width = window.innerWidth;
     height = canvas.height = window.innerHeight;
     initParticles();
+    if (reducedMotion) animate();
   });
 </script>

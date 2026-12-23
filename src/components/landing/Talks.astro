@@ -1,0 +1,66 @@
+---
+import { siteData } from '../../data/siteData';
+
+const { talks } = siteData;
+---
+
+<section id="talks" class="section" data-section>
+  <div class="container">
+    <h2 class="section-title" id="talks-title">{talks.title.es}</h2>
+    <ul class="talk-list">
+      {talks.items.map((talk, index) => (
+        <li>
+          <a href={talk.href} target="_blank" rel="noopener" class="talk">
+            <span class="talk-title" data-talk-index={index}>{talk.title.es}</span>
+            <span class="talk-meta">{talk.event} · {talk.date}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .talk-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .talk {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.35rem 2rem;
+    flex-wrap: wrap;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border-main);
+    text-decoration: none;
+  }
+
+  .talk-title {
+    color: var(--text-main);
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .talk:hover .talk-title {
+    color: var(--agro-accent);
+  }
+
+  .talk-meta {
+    color: var(--text-muted);
+  }
+</style>
+
+<script>
+  import { $lang } from '../../stores/langStore';
+  import { siteData } from '../../data/siteData';
+
+  $lang.subscribe(lang => {
+    document.getElementById('talks-title')!.textContent = siteData.talks.title[lang];
+    document.querySelectorAll('[data-talk-index]').forEach((el, i) => {
+      el.textContent = siteData.talks.items[i].title[lang];
+    });
+  });
+</script>

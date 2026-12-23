@@ -40,14 +40,9 @@ const { skills } = siteData;
 </section>
 
 <style>
-  .tech-stack-section {
-    padding: 8rem 0;
-    position: relative;
-    z-index: 1;
-  }
 
   .tech-stack-section {
-    padding: 8rem 0;
+    padding: 5rem 0;
     position: relative;
     z-index: 1;
   }
@@ -64,7 +59,7 @@ const { skills } = siteData;
 
   .tech-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     gap: 2.5rem;
     align-items: start;
   }

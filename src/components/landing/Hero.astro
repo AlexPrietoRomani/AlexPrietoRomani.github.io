@@ -10,17 +10,22 @@ const { hero } = siteData;
     <div class="hero-avatar animate-fade-in">
        <div class="avatar-ring">
          <div class="avatar-inner">
-           <img src={hero.image} alt={hero.title} class="profile-img" />
+           <img src={hero.image} alt={hero.title} class="profile-img" width="160" height="160" />
          </div>
        </div>
     </div>
     
     <div class="hero-content animate-fade-in delay-100">
-      <p class="greeting" id="hero-greeting">Hola, soy</p>
       <h1 class="name">{hero.title}</h1>
+      <p class="role" id="hero-role">{hero.role.es}</p>
       <p class="bio" id="hero-bio">{hero.subtitle.es}</p>
       
+      <ul class="hero-highlights">
+        {hero.highlights.map((item, index) => <li data-highlight-index={index}>{item.es}</li>)}
+      </ul>
+
       <div class="hero-actions">
+        <a href={hero.cta.projects.href} class="projects-btn" id="hero-projects-btn">{hero.cta.projects.text.es}</a>
         <a href={hero.cta.resume.href} target="_blank" class="resume-btn" id="hero-resume-btn" aria-label="Descargar Currículum Vitae de Alex Prieto Romani">
           {hero.cta.resume.text.es}
         </a>
@@ -36,9 +41,6 @@ const { hero } = siteData;
         <a href={`mailto:${siteData.contact.email}`} aria-label="Email" class="social-link">
           <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
         </a>
-        <a href={`https://wa.me/?text=Hola%20Alex`} target="_blank" aria-label="WhatsApp" class="social-link">
-           <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        </a>
       </div>
     </div>
   </div>
@@ -50,7 +52,7 @@ const { hero } = siteData;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 8rem 1rem 4rem;
+    padding: 6.5rem 1rem 3rem;
     position: relative;
     overflow: hidden;
   }
@@ -62,7 +64,7 @@ const { hero } = siteData;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 2.5rem;
+    gap: 1.75rem;
     position: relative;
     z-index: 10;
   }
@@ -106,12 +108,12 @@ const { hero } = siteData;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1.1rem;
   }
 
-  .greeting {
-    font-size: 1.1rem;
-    font-weight: 500;
+  .role {
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    font-weight: 600;
     color: var(--agro-accent);
     margin: 0;
   }
@@ -135,8 +137,44 @@ const { hero } = siteData;
   }
 
   /* Buttons & Socials */
+  .hero-highlights {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hero-highlights li {
+    color: var(--text-main);
+    font-size: 0.95rem;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--border-highlight);
+    border-radius: 999px;
+  }
+
   .hero-actions {
-    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .projects-btn {
+    padding: 0.8rem 2.5rem;
+    background: var(--agro-accent);
+    border: 1px solid var(--agro-accent);
+    color: var(--bg-main);
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+  }
+
+  .projects-btn:hover {
+    filter: brightness(1.1);
   }
 
   .resume-btn {
@@ -196,11 +234,16 @@ const { hero } = siteData;
   import { siteData } from '../../data/siteData';
 
   $lang.subscribe(lang => {
-    const greeting = document.getElementById('hero-greeting');
+    const role = document.getElementById('hero-role');
     const bio = document.getElementById('hero-bio');
     const resumeBtn = document.getElementById('hero-resume-btn');
 
-    if (greeting) greeting.textContent = lang === 'es' ? 'Hola, soy' : "Hello, I'm";
+    const projectsBtn = document.getElementById('hero-projects-btn');
+    if (role) role.textContent = siteData.hero.role[lang];
+    if (projectsBtn) projectsBtn.textContent = siteData.hero.cta.projects.text[lang];
+    document.querySelectorAll('[data-highlight-index]').forEach((el, i) => {
+      el.textContent = siteData.hero.highlights[i][lang];
+    });
     if (bio) bio.textContent = siteData.hero.subtitle[lang];
     if (resumeBtn) {
       resumeBtn.textContent = siteData.hero.cta.resume.text[lang];

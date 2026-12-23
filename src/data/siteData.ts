@@ -2,17 +2,18 @@ export const siteData = {
     hero: {
         kicker: { es: "Agriculture Data Science", en: "Agriculture Data Science" },
         title: "Alex Prieto Romani",
+        role: { es: "Senior Data Scientist en agricultura · Ingeniería de IA", en: "Senior Data Scientist in Agriculture · AI Engineering" },
         subtitle: {
-            es: "Ingeniero Agrónomo y científico de datos enfocado en agricultura de precisión, modelos predictivos y analítica aplicada al sector agroindustrial.",
-            en: "Agricultural Engineer and Data Scientist focused on precision agriculture, predictive models, and analytics applied to the agro-industrial sector."
+            es: "Ingeniero agrónomo que lleva modelos predictivos, visión por computador y sistemas RAG del dato de campo a la decisión agronómica.",
+            en: "Agronomist taking predictive models, computer vision and RAG systems from field data to agronomic decisions."
         },
         highlights: [
-            { icon: "🌱", text: { es: "Agriculture Data Science en Hortifrut SA", en: "Agriculture Data Science at Hortifrut SA" } },
-            { icon: "🎓", text: { es: "Maestría en Big Data y Data Science - VIU", en: "Master's in Big Data and Data Science - VIU" } },
-            { icon: "🧠", text: { es: "Especialización de Machine Learning Engineering en DMC", en: "Machine Learning Engineering Specialization at DMC" } },
-            { icon: "💼", text: { es: "Consultor y formador en analítica aplicada al agro", en: "Consultant and trainer in analytics applied to agriculture" } }
+            { es: "Ciencia de datos en Hortifrut", en: "Data science at Hortifrut" },
+            { es: "Antes en Camposol: I+D y genética", en: "Previously at Camposol: R&D and genetics" },
+            { es: "Máster en Big Data · Agronomía UNALM", en: "MSc Big Data · Agronomy, UNALM" }
         ],
         cta: {
+            projects: { text: { es: "Ver proyectos", en: "View projects" }, href: "#projects" },
             primary: { text: { es: "Conecta en LinkedIn", en: "Connect on LinkedIn" }, href: "https://www.linkedin.com/in/alex-prieto-romani/" },
             secondary: { text: { es: "Explora mi GitHub", en: "Explore my GitHub" }, href: "https://github.com/AlexPrietoRomani" },
             resume: { text: { es: "Ver Currículum", en: "View Resume" }, href: "/docs/Alex_Prieto_Romani_CV.pdf" }
@@ -22,8 +23,8 @@ export const siteData = {
     about: {
         title: { es: "Sobre Mí", en: "About Me" },
         content: {
-            es: "Soy Ingeniero Agrónomo y Agriculture Data Scientist con maestría en Big Data & Data Science. Me especializo en la Agricultura 4.0, aplicando modelos avanzados de Deep Learning, Computer Vision e IA Generativa para optimizar la toma de decisiones en el campo, automatizar el control de calidad y potenciar la productividad agrícola global.",
-            en: "I am an Agricultural Engineer and Agriculture Data Scientist with a Master's in Big Data & Data Science. I specialize in Agriculture 4.0, applying advanced Deep Learning, Computer Vision, and Generative AI models to optimize field decision-making, automate quality control, and boost global agricultural productivity."
+            es: "Trabajo donde se cruzan la agronomía y la IA. Conozco el cultivo (biometría, fenología, fertirriego, mejoramiento genético) y construyo los sistemas que convierten esos datos en decisiones: estimación de fruta, idoneidad agrometeorológica, visión por computador y reportes automatizados con LLMs. También mido si la IA funciona antes de recomendarla.",
+            en: "I work where agronomy meets AI. I know the crop (biometrics, phenology, fertigation, plant breeding) and I build the systems that turn that data into decisions: fruit estimation, agrometeorological suitability, computer vision and automated LLM reporting. I also measure whether AI works before recommending it."
         },
         focus: [
             {
@@ -129,117 +130,27 @@ export const siteData = {
         }
     ],
     projects: [
-        {
-            name: { es: "AgroVisión: Plataforma de Precisión Agrícola", en: "AgroVisión: Precision Agriculture Platform" },
-            description: {
-                es: "Plataforma full-stack de monitoreo agronómico: gestión de parcelas con PostGIS, teledetección multiespectral (Sentinel-2, 5 índices), clima horario (Open-Meteo), asistente RAG por parcela (Groq/Llama 3), explorador SQL y conteo por dron. Backend FastAPI + UI Astro/Tailwind, desplegada en Hugging Face Spaces.",
-                en: "Full-stack precision agriculture platform: PostGIS field management, Sentinel-2 multispectral telemetry (5 indices), hourly weather (Open-Meteo), per-field RAG assistant (Groq/Llama 3), SQL explorer, and drone counting. FastAPI + Astro/Tailwind, deployed on Hugging Face Spaces."
-            },
-            link: "https://github.com/AlexPrietoRomani/AgroVision",
-            image: "/images/projects/agrovision.png",
-            tags: ["FastAPI", "Astro", "PostGIS", "Sentinel-2", "RAG", "Docker"]
-        },
-        {
-            name: { es: "Nutri-Fit: Salud y Fitness con IA", en: "Nutri-Fit: AI-Powered Health & Fitness" },
-            description: {
-                es: "Plataforma open-source de fitness y nutrición (web + móvil). Backend modular: nutrición, entrenamiento e IA multi-proveedor (OpenAI, Gemini, Ollama). Diario nutricional con cámara IA, escáner de código de barras, chat de planes de comida y rutinas con ejercicios reales. Flutter + FastAPI + Supabase + PostgreSQL.",
-                en: "Open-source fitness and nutrition platform (web + mobile). Modular backend: nutrition, training, and multi-provider AI (OpenAI, Gemini, Ollama). Nutritional diary with AI camera, barcode scanner, chat for meal plans and routines with real exercises. Flutter + FastAPI + Supabase + PostgreSQL."
-            },
-            link: "https://github.com/AlexPrietoRomani/nutri-fit",
-            image: "/images/projects/nutri_fit.png",
-            tags: ["Flutter", "FastAPI", "Supabase", "Multi-Provider AI", "PostgreSQL", "Docker"]
-        },
-        {
-            name: { es: "Strata-Reader: Conversor PDF a Markdown", en: "Strata-Reader: PDF to Markdown Converter" },
-            description: {
-                es: "Parser de alto rendimiento para RAG que transforma PDFs científicos en Markdown semántico y JSON de grafos en 0.02s/pág. Motor en Rust (XY-Cut++, R-Tree) con Triage híbrido que delega áreas complejas a VLMs locales (Qwen2.5-VL) con trazabilidad PRISMA.",
-                en: "High-performance RAG parser converting scientific PDFs to semantic Markdown and graph JSON in 0.02s/page. Rust core (XY-Cut++, R-Tree) with hybrid Triage delegating complex sections to local VLMs (Qwen2.5-VL) with PRISMA traceability."
-            },
-            link: "https://github.com/AlexPrietoRomani/strata-reader",
-            image: "/images/projects/strata_reader.png",
-            tags: ["Rust", "Python", "Local AI", "Parser", "gRPC", "R-Tree"]
-        },
-        {
-            name: { es: "AgriSearch: Búsqueda Sistemática y RAG", en: "AgriSearch: Systematic Search & RAG" },
-            description: {
-                es: "Asistente de investigación agrícola basado en PRISMA 2020. Integra 9 bases de datos científicas concurrentemente con un microservicio de Active Learning en Rust (linfa, rusqlite-vec) para screening inteligente e indexación RAG con LLMs locales.",
-                en: "Agricultural research assistant based on PRISMA 2020. Concurrently integrates 9 scientific databases with a Rust Active Learning microservice (linfa, rusqlite-vec) for smart screening and RAG indexing with local LLMs."
-            },
-            link: "https://github.com/AlexPrietoRomani/AgriSearch",
-            image: "/images/projects/agrisearch.png",
-            tags: ["Astro", "React", "Rust Axum", "FastAPI", "Active Learning", "Qdrant"]
-        },
-        {
-            name: { es: "BioRender: Captura de Movimiento RT", en: "BioRender: Real-Time Motion Capture" },
-            description: {
-                es: "Plataforma web de captura de movimiento 3D en tiempo real. Inferencia local de pose con FastAPI + MediaPipe, sincronizada via API Gateway en Rust Axum con modelos 3D en React Three Fiber y WebGL.",
-                en: "Web platform for real-time 3D motion capture. Local pose inference with FastAPI + MediaPipe, synchronized via Rust Axum API Gateway with 3D models using React Three Fiber and WebGL."
-            },
-            link: "https://github.com/AlexPrietoRomani/BioRender",
-            image: "/images/projects/biorender.png",
-            tags: ["React Three Fiber", "WebGL", "MediaPipe", "Rust Axum", "Astro", "FastAPI"]
-        },
-        {
-            name: { es: "TFM: Mitigación de Alucinaciones en LLMs", en: "TFM: Hallucination Mitigation in LLMs" },
-            description: {
-                es: "Plataforma académica que evalúa mitigación de alucinaciones en LLMs para el agro. Compara chat directo (V0), RAG vectorial (V1) y agente autónomo corrector en LangGraph (V2) usando RAGAS y FactScore.",
-                en: "Academic platform evaluating hallucination mitigation in LLMs for agriculture. Compares direct chat (V0), vector RAG (V1), and autonomous self-correcting agent in LangGraph (V2) using RAGAS and FactScore."
-            },
-            link: "https://github.com/AlexPrietoRomani/TFM-hallucination",
-            image: "/images/projects/tfm_hallucination.png",
-            tags: ["LangGraph", "RAGAS", "FactScore", "Qdrant", "Streamlit", "Ollama"]
-        },
-        {
-            name: { es: "StartStats: Librería R para Agronomía", en: "StartStats: R Package for Agronomy" },
-            description: {
-                es: "Paquete R para análisis estadístico en agronomía: grupos de significancia (Tukey, Games-Howell, Duncan), ANOVA tipo III, pruebas no paramétricas y visualización con ggplot2. Incluye `run_analysis()` para flujos completos de análisis.",
-                en: "R package for statistical analysis in agronomy: significance groups (Tukey, Games-Howell, Duncan), Type III ANOVA, non-parametric tests, and ggplot2 visualization. Includes `run_analysis()` for complete analysis workflows."
-            },
-            link: "https://github.com/AlexPrietoRomani/StartStats",
-            image: "/images/projects/startstats.png",
-            tags: ["R", "ggplot2", "ANOVA", "Estadística", "Paquete CRAN", "Agronomía"]
-        },
-        {
-            name: { es: "Generación y Clasificación de Imágenes", en: "Image Generation and Classification" },
-            description: {
-                es: "Suite en Streamlit para generar imágenes con modelos de difusión locales y clasificar resultados mediante modelos pre-entrenados.",
-                en: "Streamlit suite for generating images with local diffusion models and classifying results using pre-trained models."
-            },
-            link: "https://github.com/AlexPrietoRomani/Generacion-Clasificacion-Imagenes-Streamlit",
-            image: "/images/projects/generation.png",
-            tags: ["IA Generativa", "Clasificación", "Streamlit"]
-        },
-        {
-            name: { es: "Predicción de Viento con Series Temporales", en: "Wind Prediction with Time Series" },
-            description: {
-                es: "Aplicación Shiny para pronosticar velocidad y dirección del viento usando modelos LSTM y visualizaciones interactivas.",
-                en: "Shiny application to forecast wind speed and direction using LSTM models and interactive visualizations."
-            },
-            link: "https://github.com/AlexPrietoRomani/app_viento",
-            image: "/images/projects/wind.png",
-            tags: ["Series de tiempo", "LSTM", "Shiny", "Pronóstico"]
-        },
-        {
-            name: { es: "Detección de Enfermedades en Café", en: "Coffee Disease Detection" },
-            description: {
-                es: "Entrenamiento y despliegue de un modelo YOLO ajustado para reconocer enfermedades en hojas de café a partir de imágenes etiquetadas.",
-                en: "Training and deployment of a fine-tuned YOLO model to recognize diseases in coffee leaves from labeled images."
-            },
-            link: "https://github.com/AlexPrietoRomani/detection-diseases-coffee",
-            image: "/images/projects/coffee.png",
-            tags: ["Visión computacional", "YOLO", "Agtech"]
-        },
-        {
-            name: { es: "DengAI: Predicción de Brotes", en: "DengAI: Outbreak Prediction" },
-            description: {
-                es: "Modelado predictivo para la competencia DengAI, estimando la incidencia de dengue combinando variables climáticas y series históricas.",
-                en: "Predictive modeling for the DengAI competition, estimating dengue incidence by combining climate variables and historical series."
-            },
-            link: "https://github.com/AlexPrietoRomani/DengAI-Predicting-Disease-Spread",
-            image: "/images/projects/dengue.png",
-            tags: ["Competencia", "Modelado", "Salud pública"]
-        }
+        {name: {es: "AgroVisión: monitoreo agronómico por parcela", en: "AgroVisión: field-level crop monitoring"}, description: {es: "Une en un solo lugar NDVI satelital, clima y consultas en lenguaje natural sobre cada parcela. Sentinel-2, PostGIS, asistente RAG y FastAPI. El conteo de plantas por dron está en desarrollo.", en: "Brings satellite NDVI, weather and natural-language questions about each field into one place. Sentinel-2, PostGIS, a RAG assistant and FastAPI. Drone plant counting is in development."}, link: "https://github.com/AlexPrietoRomani/AgroVision", demo: "https://alexp97-agrovision.hf.space", image: "/images/projects/agrovision.webp", featured: true, proof: {es: "Demo en vivo · 5 índices espectrales · 5 años de serie mensual", en: "Live demo · 5 spectral indices · 5-year monthly series"}, tags: ["Sentinel-2", "PostGIS", "RAG", "FastAPI", "Docker"]},
+        {name: {es: "Alucinaciones en LLMs agrícolas (TFM)", en: "Hallucinations in agricultural LLMs (thesis)"}, description: {es: "¿Un agente que se autocorrige alucina menos que un RAG simple? Comparación de LLM directo, RAG y agente LangGraph en arándanos y fitosanidad, con pruebas estadísticas.", en: "Does a self-correcting agent hallucinate less than plain RAG? A comparison of direct LLM, RAG and a LangGraph agent on blueberry crop protection, with statistical testing."}, link: "https://github.com/AlexPrietoRomani/TFM-hallucination", demo: null, image: "/images/projects/tfm_faithfulness.webp", featured: true, proof: {es: "~3.500 evaluaciones: el agente duplicó la latencia sin mejora significativa en fidelidad (media 0,70 vs 0,71)", en: "~3,500 evaluations: the agent doubled latency with no significant faithfulness gain (mean 0.70 vs 0.71)"}, tags: ["LangGraph", "RAGAS", "FactScore", "Qdrant", "Ollama"]},
+        {name: {es: "Strata-Reader: PDF científico a Markdown para RAG", en: "Strata-Reader: scientific PDF to Markdown for RAG"}, description: {es: "Parser local con motor en Rust que solo envía a un modelo de visión las regiones complejas, y registra de dónde salió cada bloque.", en: "Local parser with a Rust core that sends only complex regions to a vision model and records where every block came from."}, link: "https://github.com/AlexPrietoRomani/strata-reader", demo: null, image: null, featured: true, proof: {es: "Publicado en PyPI · 100 % local · Apache-2.0", en: "Published on PyPI · 100% local · Apache-2.0"}, tags: ["Rust", "Python", "RAG", "Qwen2.5-VL", "PyPI"]},
+        {name: {es: "AgriSearch: revisión sistemática para el agro", en: "AgriSearch: systematic reviews for agriculture"}, description: {es: "Busca, elimina duplicados y prioriza artículos siguiendo PRISMA 2020, con active learning en Rust y RAG sobre LLMs locales.", en: "Searches, de-duplicates and prioritises papers following PRISMA 2020, with active learning in Rust and RAG over local LLMs."}, link: "https://github.com/AlexPrietoRomani/AgriSearch", demo: null, image: null, featured: true, proof: {es: "9 bases de datos científicas integradas", en: "9 scientific databases integrated"}, tags: ["Active Learning", "RAG", "Rust", "FastAPI", "Qdrant"]},
+        {name: {es: "Enfermedades en hojas de café", en: "Coffee leaf disease detection"}, description: {es: "Comparación de YOLO11 y YOLO12 ajustados: mAP50 de 0,97 en validación con el modelo más ligero (YOLO11n).", en: "Comparison of fine-tuned YOLO11 and YOLO12: 0.97 validation mAP50 with the lightest model (YOLO11n)."}, link: "https://github.com/AlexPrietoRomani/detection-diseases-coffee", demo: null, image: null, featured: false, proof: null, tags: ["YOLO", "Computer Vision"]},
+        {name: {es: "project-suite: desarrollo con agentes", en: "project-suite: agentic development"}, description: {es: "Plugin publicado en npm que obliga a planificar y probar antes de aceptar código escrito por agentes de IA.", en: "Plugin published on npm that enforces planning and testing before accepting code written by AI agents."}, link: "https://github.com/AlexPrietoRomani/project-suite", demo: null, image: null, featured: false, proof: null, tags: ["Claude Code", "Python", "npm"]},
+        {name: {es: "StartStats: estadística agronómica en R", en: "StartStats: agronomic statistics in R"}, description: {es: "Paquete R para ANOVA, pruebas post-hoc, no paramétricas y grupos de significancia.", en: "R package for ANOVA, post-hoc and non-parametric tests, and significance groups."}, link: "https://github.com/AlexPrietoRomani/StartStats", demo: null, image: null, featured: false, proof: null, tags: ["R", "ANOVA", "ggplot2"]},
+        {name: {es: "Pronóstico de viento", en: "Wind forecasting"}, description: {es: "Aplicación para pronosticar velocidad y dirección del viento con LSTM.", en: "App that forecasts wind speed and direction with LSTM."}, link: "https://github.com/AlexPrietoRomani/app_viento", demo: "https://appviento-pronostico.streamlit.app/", image: null, featured: false, proof: null, tags: ["LSTM", "Streamlit"]},
+        {name: {es: "DengAI: predicción de brotes", en: "DengAI: outbreak prediction"}, description: {es: "Predicción de casos de dengue con clima y series históricas para la competencia DengAI.", en: "Dengue case prediction from climate and historical series for the DengAI competition."}, link: "https://github.com/AlexPrietoRomani/DengAI-Predicting-Disease-Spread", demo: null, image: null, featured: false, proof: null, tags: ["Scikit-learn", "Pandas"]},
+        {name: {es: "Nutri-Fit: nutrición y entrenamiento", en: "Nutri-Fit: nutrition and training"}, description: {es: "Plataforma web y móvil con diario nutricional por cámara y varios proveedores de IA.", en: "Web and mobile platform with a camera-based food diary and multiple AI providers."}, link: "https://github.com/AlexPrietoRomani/nutri-fit", demo: null, image: null, featured: false, proof: null, tags: ["Flutter", "FastAPI", "Supabase"]},
+        {name: {es: "BioRender: captura de movimiento 3D", en: "BioRender: 3D motion capture"}, description: {es: "Estimación de pose local sincronizada con un modelo 3D en el navegador.", en: "Local pose estimation synchronised with a 3D model in the browser."}, link: "https://github.com/AlexPrietoRomani/BioRender", demo: null, image: null, featured: false, proof: null, tags: ["MediaPipe", "Rust", "WebGL"]},
+        {name: {es: "Generación y clasificación de imágenes", en: "Image generation and classification"}, description: {es: "Modelos de difusión locales y clasificación con modelos preentrenados.", en: "Local diffusion models and classification with pre-trained models."}, link: "https://github.com/AlexPrietoRomani/Generacion-Clasificacion-Imagenes-Streamlit", demo: null, image: null, featured: false, proof: null, tags: ["Stable Diffusion", "Streamlit"]},
     ],
+    talks: {
+        title: { es: "Charlas y talleres", en: "Talks and workshops" },
+        items: [
+            {title: {es: "Aplicación de SDD en proyectos reales", en: "Spec-driven development in real projects"}, event: "Taller SDD", date: "2026-11", href: "https://alexprietoromani.github.io/charlas/2026-sdd-proyectos-reales/"},
+            {title: {es: "¿Puede la IA predecir el futuro? Casos de forecasting real", en: "Can AI predict the future? Real forecasting cases"}, event: "Iquitos Data Fest 2026", date: "2026-10", href: "https://alexprietoromani.github.io/charlas/2026-forecasting-ia/"},
+            {title: {es: "Falsa alarma o amenaza real: el dilema detrás de cada dato", en: "False alarm or real threat: the dilemma behind every data point"}, event: "Storytelling con Datos · Valle del Elqui", date: "2026-07", href: "https://alexprietoromani.github.io/charlas/2026-falsa-alarma/"},
+        ]
+    },
     contact: {
         email: "alexprieto1997@gmail.com",
         linkedin: "linkedin.com/in/alex-prieto-romani/",
@@ -272,14 +183,14 @@ export const siteData = {
                 kicker: { es: "Curso especializado", en: "Specialized Course" },
                 title: { es: "Diseños estadísticos V2", en: "Statistical Designs V2" },
                 meta: { es: "2 partes · 9 sesiones", en: "2 parts · 9 sessions" },
-                image: "/images/courses/disenos_estadisticos_v2.jpg",
+                image: "/images/courses/disenos_estadisticos_v2.webp",
                 href: "https://alex-prieto-00.shinyapps.io/Curso_disennos_experimentales/"
             },
             {
                 kicker: { es: "Curso especializado (IA)", en: "Specialized Course (AI)" },
                 title: { es: "Diseños estadísticos V3", en: "Statistical Designs V3" },
                 meta: { es: "3 partes · 9 sesiones", en: "3 parts · 9 sessions" },
-                image: "/images/courses/disenos_estadisticos_v3.jpg",
+                image: "/images/courses/disenos_estadisticos_v3.webp",
                 href: "https://alex-prieto-00.shinyapps.io/Curso_disennos_experimentales/"
             }
         ]

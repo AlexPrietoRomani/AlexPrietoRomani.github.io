@@ -1,182 +1,188 @@
 ---
 import { siteData } from '../../data/siteData';
 
-const { projects } = siteData;
+const projects = siteData.projects.map((project, index) => ({ ...project, index }));
+const featured = projects.filter((p) => p.featured);
+const others = projects.filter((p) => !p.featured);
 ---
 
 <section id="projects" class="section projects-section" data-section>
   <div class="container">
-    <h2 class="section-title" id="projects-title">{siteData.lang === 'en' ? 'Featured Projects' : 'Proyectos destacados'}</h2>
-    <p class="section-intro" id="projects-intro">
-      {siteData.lang === 'en' ? 'Personal and research initiatives combining data science, AI, and agronomic expertise.' : 'Iniciativas personales y de investigación que combinan ciencia de datos, IA y experiencia agronómica.'}
-    </p>
-    
+    <h2 class="section-title" id="projects-title">Proyectos destacados</h2>
+    <p class="projects-intro" id="projects-intro">IA y ciencia de datos aplicadas a problemas agrícolas, con código abierto y resultados medidos.</p>
+
     <div class="projects-grid">
-      {projects.map((project, index) => (
+      {featured.map((project) => (
         <article class="project-card">
-          <div class="project-image-container">
-            <img src={project.image} alt={project.name.es} class="project-image" />
-            <div class="project-overlay"></div>
-          </div>
+          {project.image && <img src={project.image} alt="" class="project-image" loading="lazy" width="800" height="450" />}
           <div class="project-card-inner">
-            <h3 class="project-title" data-index={index}>{project.name.es}</h3>
-            <p class="project-description" data-index={index}>{project.description.es}</p>
+            <h3 class="project-title" data-project-name={project.index}>{project.name.es}</h3>
+            <p class="project-description" data-project-desc={project.index}>{project.description.es}</p>
+            {project.proof && <p class="project-proof" data-project-proof={project.index}>{project.proof.es}</p>}
             <div class="project-tags">
-              {project.tags.map((tag) => (
-                <span class="tag">{tag}</span>
-              ))}
+              {project.tags.map((tag) => <span class="tag">{tag}</span>)}
             </div>
-            <a href={project.link} target="_blank" class="project-link" data-index={index}>
-              {siteData.lang === 'en' ? 'View on GitHub' : 'Ver en GitHub'}
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
-            </a>
+            <div class="project-links">
+              {project.demo && <a href={project.demo} target="_blank" rel="noopener" class="project-link demo" data-project-demo={project.index}>Ver demo</a>}
+              <a href={project.link} target="_blank" rel="noopener" class="project-link" data-project-code={project.index}>Ver en GitHub</a>
+            </div>
           </div>
         </article>
       ))}
     </div>
+
+    <h3 class="more-title" id="projects-more">Más proyectos</h3>
+    <ul class="more-list">
+      {others.map((project) => (
+        <li class="more-item">
+          <div>
+            <h4 class="more-name" data-project-name={project.index}>{project.name.es}</h4>
+            <p class="project-description" data-project-desc={project.index}>{project.description.es}</p>
+          </div>
+          <div class="project-links">
+            {project.demo && <a href={project.demo} target="_blank" rel="noopener" class="project-link demo" data-project-demo={project.index}>Ver demo</a>}
+            <a href={project.link} target="_blank" rel="noopener" class="project-link" data-project-code={project.index}>Ver en GitHub</a>
+          </div>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
 <style>
-  .projects-section {
-    padding: 6rem 0;
-  }
-
-  .section-intro {
-    color: #ffffff !important;
-    font-weight: 400;
+  .projects-intro {
+    color: var(--text-main);
     font-size: 1.1rem;
-    max-width: 800px;
-    margin: 0 auto 3rem auto;
-    text-align: center;
-    opacity: 0.9;
+    max-width: 65ch;
+    margin: 0 0 2.5rem;
   }
 
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2.5rem;
-    margin-top: 3rem;
-  }
-
-  @media (max-width: 768px) {
-    .projects-grid {
-      gap: 1.5rem;
-    }
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 2rem;
   }
 
   .project-card {
     background: var(--bg-surface);
-    border-radius: 28px;
+    border-radius: 20px;
     border: 1px solid var(--border-main);
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    position: relative;
+    transition: border-color 0.3s ease;
   }
 
   .project-card:hover {
-    transform: translateY(-12px);
     border-color: var(--agro-accent);
-    box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 20px rgba(16, 185, 129, 0.1);
-  }
-
-  .project-image-container {
-    position: relative;
-    height: 220px;
-    overflow: hidden;
   }
 
   .project-image {
+    display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
-    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .project-card:hover .project-image {
-    transform: scale(1.1);
-  }
-
-  .project-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, transparent 60%, var(--bg-surface));
-    pointer-events: none;
+    object-position: top;
   }
 
   .project-card-inner {
-    padding: 2rem;
+    padding: 1.75rem;
     display: flex;
     flex-direction: column;
-    height: 100%;
-    gap: 1.2rem;
+    gap: 1rem;
     flex-grow: 1;
-    z-index: 1;
   }
 
   .project-title {
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: var(--text-main);
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--text-inverse);
     margin: 0;
-    letter-spacing: -0.02em;
   }
 
   .project-description {
     color: var(--text-muted);
-    font-size: 0.95rem;
-    line-height: 1.7;
-    flex-grow: 1;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .project-proof {
+    color: var(--text-inverse);
+    font-weight: 600;
+    line-height: 1.5;
     margin: 0;
   }
 
   .project-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
+    gap: 0.5rem;
+    margin-top: auto;
   }
 
   .tag {
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 0.4rem 1rem;
-    background: rgba(16, 185, 129, 0.08);
-    color: var(--agro-accent);
-    border: 1px solid rgba(16, 185, 129, 0.2);
-    border-radius: 12px;
-    transition: all 0.3s ease;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.25rem 0.75rem;
+    background: rgba(72, 187, 120, 0.1);
+    color: var(--text-main);
+    border-radius: 999px;
   }
 
-  .project-card:hover .tag {
-    background: rgba(16, 185, 129, 0.15);
-    border-color: var(--agro-accent);
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
   }
 
   .project-link {
-    font-size: 0.95rem;
-    font-weight: 700;
     color: var(--text-main);
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-top: 0.5rem;
-    transition: all 0.3s ease;
+    font-weight: 600;
+    text-underline-offset: 4px;
+    padding: 0.25rem 0;
+    white-space: nowrap;
   }
 
-  .project-link svg {
-    color: var(--agro-accent);
-    transition: transform 0.3s ease;
-  }
-
+  .project-link.demo,
   .project-link:hover {
     color: var(--agro-accent);
   }
 
-  .project-link:hover svg {
-    transform: translate(2px, -2px);
+  .more-title {
+    font-size: 1.4rem;
+    color: var(--text-inverse);
+    margin: 4rem 0 0.5rem;
+  }
+
+  .more-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .more-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border-main);
+  }
+
+  .more-name {
+    font-size: 1.05rem;
+    color: var(--text-main);
+    margin: 0 0 0.25rem;
+  }
+
+  @media (max-width: 768px) {
+    .more-item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
   }
 </style>
 
@@ -184,27 +190,29 @@ const { projects } = siteData;
   import { $lang } from '../../stores/langStore';
   import { siteData } from '../../data/siteData';
 
-  $lang.subscribe(lang => {
-    const title = document.getElementById('projects-title');
-    const intro = document.getElementById('projects-intro');
-    if (title) title.textContent = lang === 'es' ? 'Proyectos destacados' : 'Featured Projects';
-    if (intro) intro.textContent = lang === 'es' 
-      ? 'Iniciativas personales y de investigación que combinan ciencia de datos, IA y experiencia agronómica.' 
-      : 'Personal and research initiatives combining data science, AI, and agronomic expertise.';
+  type Project = (typeof siteData.projects)[number];
 
-    document.querySelectorAll('.project-title').forEach((el, i) => {
-      el.textContent = siteData.projects[i].name[lang];
-    });
-    document.querySelectorAll('.project-description').forEach((el, i) => {
-      el.textContent = siteData.projects[i].description[lang];
-    });
-    document.querySelectorAll('.project-link').forEach((el, i) => {
-      const linkText = lang === 'es' ? 'Ver en GitHub' : 'View on GitHub';
-      const projectName = siteData.projects[i].name[lang];
-      // Preservar el SVG
-      const svg = el.querySelector('svg')?.outerHTML || '';
-      el.innerHTML = `${linkText} ${svg}`;
-      el.setAttribute('aria-label', `${linkText} proyecto ${projectName}`);
+  $lang.subscribe(lang => {
+    const es = lang === 'es';
+    const setText = (attr: string, text: (p: Project) => string) =>
+      document.querySelectorAll(`[${attr}]`).forEach(el => {
+        el.textContent = text(siteData.projects[Number(el.getAttribute(attr))]);
+      });
+
+    document.getElementById('projects-title')!.textContent = es ? 'Proyectos destacados' : 'Featured projects';
+    document.getElementById('projects-more')!.textContent = es ? 'Más proyectos' : 'More projects';
+    document.getElementById('projects-intro')!.textContent = es
+      ? 'IA y ciencia de datos aplicadas a problemas agrícolas, con código abierto y resultados medidos.'
+      : 'AI and data science applied to agricultural problems, with open code and measured results.';
+
+    setText('data-project-name', p => p.name[lang]);
+    setText('data-project-desc', p => p.description[lang]);
+    setText('data-project-proof', p => p.proof?.[lang] ?? '');
+    setText('data-project-demo', () => (es ? 'Ver demo' : 'View demo'));
+    setText('data-project-code', () => (es ? 'Ver en GitHub' : 'View on GitHub'));
+    document.querySelectorAll('[data-project-demo], [data-project-code]').forEach(el => {
+      const i = el.getAttribute('data-project-demo') ?? el.getAttribute('data-project-code');
+      el.setAttribute('aria-label', `${el.textContent}: ${siteData.projects[Number(i)].name[lang]}`);
     });
   });
 </script>

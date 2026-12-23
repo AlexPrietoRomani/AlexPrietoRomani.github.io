@@ -45,7 +45,8 @@ alex-prieto-landingpage/
 │   │       ├── Education.astro  # Timeline de educación
 │   │       ├── TechStack.astro # Habilidades con niveles de dominio
 │   │       ├── Platform.astro  # Acceso premium a ShinyApps
-│   │       ├── Projects.astro  # Galería de proyectos con hover effects
+│   │       ├── Projects.astro  # Proyectos destacados + lista compacta
+│   │       ├── Talks.astro     # Charlas y talleres
 │   │       └── Contact.astro   # Formulario/datos de contacto
 │   ├── layouts/
 │   │   └── Layout.astro        # Layout principal (SEO, Meta, Fonts)

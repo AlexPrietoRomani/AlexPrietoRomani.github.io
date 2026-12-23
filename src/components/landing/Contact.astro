@@ -54,7 +54,7 @@ const { contact } = siteData;
 <style>
   .contact-wrapper {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     gap: 4rem;
     align-items: center;
   }
@@ -65,8 +65,7 @@ const { contact } = siteData;
 
   .contact-intro {
     font-size: 1.1rem;
-    color: #1a202c !important;
-    opacity: 0.9;
+    color: var(--text-muted);
     line-height: 1.7;
     margin-top: 1.5rem;
     max-width: 500px;
