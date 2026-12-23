@@ -23,8 +23,8 @@ export const siteData = {
     about: {
         title: { es: "Sobre Mí", en: "About Me" },
         content: {
-            es: "Trabajo donde se cruzan la agronomía y la IA. Conozco el cultivo (biometría, fenología, fertirriego, mejoramiento genético) y construyo los sistemas que convierten esos datos en decisiones: estimación de fruta, idoneidad agrometeorológica, visión por computador y reportes automatizados con LLMs. También mido si la IA funciona antes de recomendarla.",
-            en: "I work where agronomy meets AI. I know the crop (biometrics, phenology, fertigation, plant breeding) and I build the systems that turn that data into decisions: fruit estimation, agrometeorological suitability, computer vision and automated LLM reporting. I also measure whether AI works before recommending it."
+            es: "Llevo la IA al campo. Con visión por computadora y modelos de ML/DL implemento soluciones con herramientas que los equipos ya tienen: evaluaciones más rápidas, mejor planificación de cosecha y menos trabajo manual. Empecé en mejoramiento genético, y esa base me permite entender el cultivo antes de modelarlo. Me encargo de todo el camino, desde ordenar los datos hasta desplegar en AWS y lograr que el equipo lo use. Si una solución simple funciona mejor que una compleja, elijo la simple.",
+            en: "I bring AI to the field. I use computer vision and ML/DL models to build solutions with tools teams already have: faster evaluations, better harvest planning and less manual work. I started in plant breeding, which helps me understand the crop before modelling it. I cover the whole path, from organising the data to deploying on AWS and getting the team to use it. If a simple solution works better than a complex one, I choose the simple one."
         },
         focus: [
             {
