@@ -1,6 +1,6 @@
 # Alex Prieto Romani - Landing Page 🚀
 
-Esta es la versión modernizada y premium de la landing page profesional de **Alex Prieto Romani**, Ingeniero Agrónomo y Data Scientist especializado en Agricultura de Precisión.
+Esta es la versión modernizada y premium de la landing page profesional de **Alex Prieto Romani**, Agrónomo y Data Scientist especializado en Agricultura de Precisión.
 
 El sitio ha sido rediseñado para ofrecer una experiencia visual de alto impacto, utilizando **Astro v5** para un rendimiento ultra rápido y **Vanilla CSS** para un diseño glassmorphism moderno.
 

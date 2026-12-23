@@ -26,7 +26,7 @@ const { hero } = siteData;
 
       <div class="hero-actions">
         <a href={hero.cta.projects.href} class="projects-btn" id="hero-projects-btn">{hero.cta.projects.text.es}</a>
-        <a href={hero.cta.resume.href} target="_blank" class="resume-btn" id="hero-resume-btn" aria-label="Descargar Currículum Vitae de Alex Prieto Romani">
+        <a href={hero.cta.resume.href.es} target="_blank" class="resume-btn" id="hero-resume-btn" aria-label="Descargar Currículum Vitae de Alex Prieto Romani">
           {hero.cta.resume.text.es}
         </a>
       </div>
@@ -246,6 +246,7 @@ const { hero } = siteData;
     });
     if (bio) bio.textContent = siteData.hero.subtitle[lang];
     if (resumeBtn) {
+      resumeBtn.setAttribute('href', siteData.hero.cta.resume.href[lang]);
       resumeBtn.textContent = siteData.hero.cta.resume.text[lang];
       resumeBtn.setAttribute('aria-label', lang === 'es' ? 'Descargar Currículum Vitae de Alex Prieto Romani' : 'Download CV of Alex Prieto Romani');
     }

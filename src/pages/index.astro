@@ -34,7 +34,7 @@ const { cv, hero } = siteData;
       <div class="container text-center">
         <h2 class="section-title" id="cv-title">{cv.title.es}</h2>
         <p class="section-intro" id="cv-subtitle">{cv.subtitle.es}</p>
-        <a href={cv.path} download class="resume-btn" id="cv-btn">
+        <a href={cv.path.es} download class="resume-btn" id="cv-btn">
           {cv.buttonText.es}
         </a>
       </div>
@@ -96,6 +96,9 @@ const { cv, hero } = siteData;
 
     if (title) title.textContent = siteData.cv.title[lang];
     if (subtitle) subtitle.textContent = siteData.cv.subtitle[lang];
-    if (btn) btn.textContent = siteData.cv.buttonText[lang];
+    if (btn) {
+      btn.textContent = siteData.cv.buttonText[lang];
+      btn.setAttribute('href', siteData.cv.path[lang]);
+    }
   });
 </script>
